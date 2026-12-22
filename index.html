@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Node.js REST API Demo — Suraj Mate</title><meta name="description" content="Node.js REST API Demo demo by Suraj Mate, Senior Software Engineer and MuleSoft Certified Developer.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#060b16;color:#eef2f8;line-height:1.6}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(800px 420px at 85% -5%,rgba(45,212,191,.22),transparent 60%),radial-gradient(650px 420px at 0% 25%,rgba(56,189,248,.16),transparent 60%),radial-gradient(520px 320px at 50% 115%,rgba(167,139,250,.14),transparent 60%)}
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(6,11,22,.78);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .in{max-width:1120px;margin:auto;padding:15px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font-weight:800;letter-spacing:.02em}.logo span{color:#2dd4bf}nav a{color:#a9b6c9;text-decoration:none;font-size:14px}nav a:hover{color:#2dd4bf}
+.wrap{max-width:1120px;margin:auto;padding:0 22px 72px;position:relative}
+.hero{padding:72px 0 36px}.badge{display:inline-block;padding:7px 15px;border:1px solid rgba(45,212,191,.5);border-radius:999px;color:#2dd4bf;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;background:rgba(45,212,191,.08)}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.05;margin:20px 0 14px;letter-spacing:-.02em}
+.grad{background:linear-gradient(90deg,#2dd4bf,#38bdf8,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:#a9b6c9;max-width:800px}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;background:linear-gradient(90deg,#2dd4bf,#38bdf8);color:#04201b;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:15px;margin:24px 10px 0 0;transition:.25s;box-shadow:0 8px 30px rgba(45,212,191,.3)}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:#eef2f8;border:1px solid #35507a;box-shadow:none}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:22px}
+h2{font-size:30px;margin:52px 0 8px;letter-spacing:-.01em}h3{font-size:18px;margin-bottom:8px}p,li{color:#a9b6c9}
+pre{background:#0a1222;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px;overflow:auto;font-size:13.5px;line-height:1.55;color:#bae6fd}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+textarea{width:100%;min-height:210px;background:#0a1222;color:#eef2f8;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px}
+.tag{display:inline-block;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.35);color:#bae6fd;padding:7px 14px;border-radius:999px;margin:5px 5px 0 0;font-size:13px}
+footer{color:#7c8aa0;border-top:1px solid rgba(255,255,255,.08);margin-top:60px;padding-top:24px;text-align:center;font-size:14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}@media(max-width:820px){.split{grid-template-columns:1fr}.hero{padding-top:48px}nav .links{display:none}}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2dd4bf,#38bdf8)}
+.num{font-size:38px;font-weight:800;background:linear-gradient(90deg,#2dd4bf,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.row{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.pill{font-size:12px;font-weight:700;padding:4px 11px;border-radius:99px}.ok{background:rgba(45,212,191,.15);color:#5eead4}.warn{background:rgba(251,191,36,.15);color:#fcd34d}
+</style></head>
+<body><div class="glow"></div><nav><div class="in"><div class="logo">Suraj<span>.</span>Mate</div><div class="links"><a href="https://portfolio-surajmates-projects.vercel.app">← Portfolio</a></div></div></nav>
+<main class="wrap"><div class="hero"><span class="badge">Node.js · REST API</span><h1>A real Node.js REST API, <span class="grad">running live.</span></h1><p class="lead">Clean REST design in plain Node.js — validation, consistent error shapes and correct status codes. The buttons below call the actual deployed endpoint.</p></div>
+
+<div class="split"><div class="card"><h3>Live endpoints</h3>
+<div class="row"><span><code>GET /api/items</code></span><button class="btn ghost" style="margin:0;padding:8px 18px" onclick="api('GET')">Try</button></div>
+<div class="row"><span><code>POST /api/items</code></span><button class="btn ghost" style="margin:0;padding:8px 18px" onclick="api('POST')">Try</button></div>
+<p style="margin-top:14px">These calls hit a real Node.js serverless function deployed with this page — not a mock.</p></div>
+<div class="card"><h3>Response</h3><pre id="resp">Pick an endpoint…</pre></div></div>
+<h2>How it is built</h2>
+<div class="grid">
+<div class="card"><h3>Zero-dependency Node</h3><p>The handler uses only the Node.js standard library — clean routing, JSON in/out, proper status codes.</p></div>
+<div class="card"><h3>Validation &amp; errors</h3><p>Input is validated and every error returns a consistent <code>{ error, message }</code> shape.</p></div>
+<div class="card"><h3>Runs anywhere</h3><p>The repo includes a plain <code>server.js</code> for local runs and a serverless entry for Vercel.</p></div></div>
+<h2>Core handler</h2>
+<pre><code>// api/items.js — Node.js serverless REST endpoint
+let items = [
+  { id: 1, name: "API Gateway", category: "Integration" },
+  { id: 2, name: "DataWeave Mapping", category: "Transformation" }
+];
+
+module.exports = (req, res) =&gt; {
+  if (req.method === "GET") {
+    return res.status(200).json({ count: items.length, items });
+  }
+  if (req.method === "POST") {
+    const { name, category } = req.body || {};
+    if (!name) return res.status(400).json(
+      { error: "VALIDATION", message: "name is required" });
+    const item = { id: items.length + 1, name, category: category || "General" };
+    items.push(item);
+    return res.status(201).json(item);
+  }
+  return res.status(405).json({ error: "METHOD_NOT_ALLOWED" });
+};</code></pre>
+
+<footer>Built by Suraj Mate · Senior Software Engineer · MuleSoft Certified Developer – Level 1</footer></main>
+<script>
+async function api(m){const el=document.getElementById('resp');el.textContent='Calling…';
+try{const r=await fetch('/api/items',{method:m,headers:{'Content-Type':'application/json'},
+body:m==='POST'?JSON.stringify({name:'New Integration',category:'Demo'}):undefined});
+el.textContent=r.status+' '+r.statusText+'\n'+JSON.stringify(await r.json(),null,2);}
+catch(e){el.textContent='Request failed: '+e.message;}}
+</script></body></html>
